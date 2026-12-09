@@ -1,0 +1,338 @@
+[
+  {
+    "evidence": [
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-chunk-50ce085b3a"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-chunk-50ce085b3a"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-chunk-5a0b7d48d0"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-chunk-5a0b7d48d0"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-chunk-f227677edf"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-chunk-f227677edf"
+      }
+    ],
+    "hypothesis": "Bản vá sửa được ca báo cáo nhưng bỏ qua yêu cầu contract trong issue.md: từ chối input rỗng và size không dương; cả 3 tác vụ đều trượt evaluator với tag edge_empty dù visible đạt.",
+    "key": "chunk:edge_empty",
+    "split": "dev",
+    "task_ids": [
+      "dev-chunk-50ce085b3a",
+      "dev-chunk-5a0b7d48d0",
+      "dev-chunk-f227677edf"
+    ]
+  },
+  {
+    "evidence": [
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-dedupe-0ca8583033"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_order"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-dedupe-0ca8583033"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-dedupe-8b4a15e2ea"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_order"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-dedupe-8b4a15e2ea"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-dedupe-d3da4beb4a"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_order"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-dedupe-d3da4beb4a"
+      }
+    ],
+    "hypothesis": "Bản vá giữ ca báo cáo nhưng mất thứ tự lần gặp đầu và xử lý sai item không hash được, trong khi issue.md yêu cầu giữ first occurrence theo encounter order và chấp nhận list.",
+    "key": "dedupe:edge_order",
+    "split": "dev",
+    "task_ids": [
+      "dev-dedupe-0ca8583033",
+      "dev-dedupe-8b4a15e2ea",
+      "dev-dedupe-d3da4beb4a"
+    ]
+  },
+  {
+    "evidence": [
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-moving-average-67f4d2b7bd"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_window"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-moving-average-67f4d2b7bd"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-moving-average-e03ee8f35c"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_window"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-moving-average-e03ee8f35c"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-moving-average-fb26dc304b"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_window"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-moving-average-fb26dc304b"
+      }
+    ],
+    "hypothesis": "Bản vá bỏ sót ca biên: không từ chối window không dương hoặc dài hơn input (kể cả input rỗng) như contract yêu cầu; 3 tác vụ đều trượt edge_window.",
+    "key": "moving_average:edge_window",
+    "split": "dev",
+    "task_ids": [
+      "dev-moving-average-67f4d2b7bd",
+      "dev-moving-average-e03ee8f35c",
+      "dev-moving-average-fb26dc304b"
+    ]
+  },
+  {
+    "evidence": [
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-paginate-0151327ca7"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_bounds"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-paginate-0151327ca7"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-paginate-31c2e46cd0"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_bounds"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-paginate-31c2e46cd0"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-paginate-b48de75806"
+      },
+      {
+        "event": {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_bounds"
+          ],
+          "passed": false,
+          "suite": "evaluator",
+          "type": "test_result"
+        },
+        "split": "dev",
+        "task_id": "dev-paginate-b48de75806"
+      }
+    ],
+    "hypothesis": "Bản vá trả kết quả sai khi offset vượt cuối danh sách hoặc offset âm, trong khi issue.md yêu cầu past-end trả rỗng và offset âm là invalid.",
+    "key": "paginate:edge_bounds",
+    "split": "dev",
+    "task_ids": [
+      "dev-paginate-0151327ca7",
+      "dev-paginate-31c2e46cd0",
+      "dev-paginate-b48de75806"
+    ]
+  }
+]

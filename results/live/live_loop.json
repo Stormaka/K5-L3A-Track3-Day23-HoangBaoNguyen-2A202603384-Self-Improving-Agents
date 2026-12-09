@@ -1,0 +1,55 @@
+{
+  "candidate": {
+    "lesson": "Always ensure that the function handles edge cases appropriately to avoid unexpected behavior.",
+    "predicted_delta_pp": 0.1,
+    "predicted_token_change_pct": 0.05,
+    "so_lan_propose": "2 lan that bai do model tra van ban thay JSON, sau khi bo sung schema vao system message thi thanh cong",
+    "target_cluster": "chunk:edge_empty"
+  },
+  "clusters": [
+    "chunk:edge_empty",
+    "dedupe:edge_order",
+    "moving_average:edge_window",
+    "paginate:edge_bounds"
+  ],
+  "dev": {
+    "passed": 8,
+    "total": 20
+  },
+  "experiment": "Live loop t3d23 day du: preflight -> dev -> analyze -> propose -> lock -> val paired -> gate -> rollback-drill -> freeze",
+  "gate": {
+    "decision": "REJECT",
+    "exit_code": 1,
+    "reasons": [
+      "Tăng ròng b - c = 2 dưới ngưỡng min_net_gain = 4"
+    ]
+  },
+  "gate_stats": {
+    "b": 2,
+    "c": 0,
+    "c_protected": 0,
+    "ci_pp": [
+      0.0,
+      12.5
+    ],
+    "critical": 0,
+    "delta_pp": 5.0,
+    "p_value": 0.5,
+    "token_increase_pct": 3.2122052704576975
+  },
+  "gateway": "https://api.shopaikey.com/v1 (qua proxy loopback 127.0.0.1:8377)",
+  "ghi_chu": "Chi phi that tren gateway (gpt-4o-mini) thap hon tran LLM_MAX_USD=0.45; cong viec chay tren ban sao workspace, khong dong den bang chung core mock",
+  "llm_usage": {
+    "completion_tokens": 9739,
+    "cost_usd_ghi_nhan_bang_gia_qwen_frozen": 0.00545391,
+    "live_calls": 106,
+    "prompt_tokens": 38957
+  },
+  "mode": "live",
+  "model_thuc_te": "gpt-4o-mini (gateway khong co model id dang OpenRouter 'qwen/...' nen proxy doi ten model; id trong trace/ledger van la id lab vi bang gia frozen)",
+  "val": {
+    "total": 40,
+    "v0_passed": 18,
+    "v1_passed": 20
+  }
+}

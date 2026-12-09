@@ -1,0 +1,43 @@
+{
+  "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+  "cand_hash": "5ee13b6e214ae438bc4f22a9ef497740e62ec72c4ae0eea6c5856b913ec2d8d3",
+  "decision": "REJECT",
+  "exit_code": 1,
+  "lock_hash": "b22806d24335a0db5f948eded2e01f239aeb65311a36e191941757272cd9b52c",
+  "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+  "reasons": [
+    "Tăng ròng b - c = 2 dưới ngưỡng min_net_gain = 4"
+  ],
+  "stats": {
+    "b": 2,
+    "base_tokens_per_task": 450.625,
+    "c": 0,
+    "c_protected": 0,
+    "cand_tokens_per_task": 465.1,
+    "ci_pp": [
+      0.0,
+      12.5
+    ],
+    "critical": 0,
+    "delta_pp": 5.0,
+    "flips": [
+      {
+        "direction": "b",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-42f448b180"
+      },
+      {
+        "direction": "b",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-70676c0963"
+      }
+    ],
+    "n": 40,
+    "n00": 20,
+    "n11": 18,
+    "p_value": 0.5,
+    "token_increase_pct": 3.2122052704576975
+  }
+}

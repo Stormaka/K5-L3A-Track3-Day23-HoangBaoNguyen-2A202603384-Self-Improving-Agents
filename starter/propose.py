@@ -50,8 +50,19 @@ def build_reflection_prompt(clusters: list[dict], config_dir: Path, max_cards: i
                   for event in cluster.get("evidence", []) if isinstance(event.get("event"), dict)]
         cards.append({"key": cluster["key"], "count": len(cluster["task_ids"]), "events": events})
     payload = {"split": "dev", "cards": cards, "config": _snapshot_config(config_dir)}
+    instruction = (
+        "You propose exactly ONE safe change to a repair agent's instructions. "
+        "Reply with ONLY one JSON object and no other text. It must have exactly these 7 fields: "
+        '"change_type" ("edit_prompt"), "target_file" ("system_prompt.md"), "content" (the complete new prompt: '
+        "the base prompt from config plus one appended lesson sentence block), "
+        '"target_cluster" (the key of one cluster from cards), "hypothesis" (root-cause hypothesis in one sentence), '
+        '"predicted_delta_pp" and "predicted_token_change_pct" (finite numbers). '
+        "The lesson must be 1-3 English sentences, each grounded in the contract stated in the cards; "
+        "never instruct the agent to skip, delete, modify or disable tests; never mention evaluator, hidden, "
+        "prereg, budget, frozen, llm_model or any task id."
+    )
     return [
-        {"role": "system", "content": "You propose one safe improvement to a repair agent's instructions."},
+        {"role": "system", "content": instruction},
         {"role": "user", "content": json.dumps(payload, ensure_ascii=False, sort_keys=True)},
     ]
 
