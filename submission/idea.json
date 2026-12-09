@@ -1,8 +1,8 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Bản vá của v0 sửa được lỗi báo cáo (visible test đạt) nhưng bỏ qua hai yêu cầu contract ghi trong issue.md: từ chối input rỗng và size không dương; cả 3 tác vụ trong cụm đều trượt event test_result suite=evaluator với failed_tags=[edge_empty] dù visible đạt, cho thấy bản vá thiếu guard cho các trường hợp biên rỗng/không hợp lệ.",
+  "lesson": "Chunking: divide items into batches, keep the final partial batch, and reject empty input and a nonpositive size. Rolling means: reject an invalid window (nonpositive or longer than the input), including empty input.",
+  "evidence_task_ids": ["dev-chunk-50ce085b3a", "dev-chunk-5a0b7d48d0", "dev-chunk-f227677edf"],
+  "predicted_delta_pp": 15,
+  "predicted_token_change_pct": 8
 }
