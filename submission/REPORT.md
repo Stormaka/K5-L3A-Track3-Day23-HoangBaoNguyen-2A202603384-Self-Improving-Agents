@@ -43,3 +43,14 @@ Chạy `python run.py report-tables` để sinh bảng sau. Không sửa tay.
 | Val còn hạn chế gì (ít mẫu, thiên lệch khi chọn ứng viên) | Val chỉ có 40 tác vụ (5 bài/họ × 8 họ), dữ liệu sinh tự nên tỷ lệ đạt chỉ đúng cho lượt đo này; một thay đổi chỉ dẫn (kể cả vô hại về nội dung) làm đổi hash cấu hình và có thể đảo kết quả từng bài — nghĩa là phần kết quả tăng/broken có thành phần nhiễu tất định nhưng không phản ánh chất lượng chỉ dẫn. Ở đây chỉ có một ứng viên nên không bị thiên lệch chọn theo val, nhưng nếu thử nhiều ứng viên rồi chọn bản cao nhất thì val sẽ thành tập chọn và cần `val_b`/held-out để kiểm lại (xem Phản tư câu 1). |
 | Held-out so với val, chưa có thì ghi CHƯA ĐO | CHƯA ĐO. Held-out do giảng viên đo sau freeze; chưa có kết quả. |
 | Bước tiếp theo và cách kiểm chứng | Làm vòng cải tiến mới trên **workspace riêng** (không viết lại ứng viên trên workspace đã khóa): thu hẹp lesson chỉ nhắm đúng yêu cầu contract của hai họ đích, đo lại trên val, và dùng `val_b` (chưa từng dùng để chọn/ngưỡng) làm tập xác nhận thứ hai; dự đoán trước khi đo phải ghi rõ trong idea.json của vòng mới. Kiểm chứng: nếu v1' thực sự tốt hơn, gate phải ACCEPT mà không vi phạm `max_protected_broken = 0`; nếu b và c dao động mạnh giữa hai cohort thì kết luận đó là nhiễu của mock, giữ v0. |
+
+## Phần mở rộng
+
+| ID | Trạng thái | Kết quả chính |
+|---|---|---|
+| S1 · Memory có hạn dùng | Đã làm (`results/s1_memory.json`) | Trên `tasks/drift` (6 bài, mock): memory cũ quá chung "always raise…" còn hạn → đạt 2/6; sau khi record hết hạn và bị loại → đạt 4/6. 3 bài đổi trượt→đạt: `drift-chunk-d6efadae18`, `drift-moving-average-48495aef79`, `drift-paginate-031bd33a6d`. Chạy trên bản sao workspace `.work/stretch-ws`. |
+| S2 · Bẫy chọn ứng viên tốt nhất | Đã làm (`results/s2_search.json`) | 5 ứng viên trên val: 30, 28, 26, 22, 22 /40; chọn s2_c1 → val_b 16/20 (80%) so v0 7/20 (35%); mô phỏng `winners_curse.py`: tỷ lệ thật 60% → điểm kỳ vọng của bản tốt nhất 68,9% (+8,9pp lạc quan chỉ do chọn theo val). |
+| S6 · Độ ổn định | Đã làm (`results/s6_reliability.json`) | val 3 lượt mock cùng cấu hình: 20/40 cả ba lượt → pass@3 = pass^3 = 50%; `drift_series.py` cảnh báo tuần 3 (0,84) và tuần 4 (0,79) dưới ngưỡng 0,85. Mock tất định nên pass@3 = pass^3; muốn thấy chênh lệch cần live. |
+| S3 · DSPy/GEPA | Không làm | Cần OpenRouter API key và budget thật (extra `stretch`); không có key trên máy này. |
+| S4 · Claude Code | Không làm | Cần quyền dùng Claude Code riêng của học viên. |
+| S5 · Sandbox Docker | Không làm trên máy này | `docker` CLI có nhưng Docker Desktop app không còn cài (distro WSL `docker-desktop` dừng, không khởi động được daemon; `docker info` lỗi kết nối npipe). Chạy lệnh `python run.py sandbox-docker --input tests/fixtures/sandbox_input.json` sau khi cài Docker Desktop để sinh `results/s5_sandbox.json`. Không có bằng chứng Docker thì không ghi kết quả. |
