@@ -1,0 +1,75 @@
+{
+  "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -7,3 +7,4 @@\n Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n Keep explicit None distinct from a missing key when combining settings.\n Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Always validate inputs to ensure they meet the contract requirements, such as rejecting empty inputs and enforcing positive sizes. Maintain the order of first occurrences and handle edge cases like negative offsets or invalid window sizes as specified in the issue documentation. Remember to preserve public function signatures and leave existing tests unchanged.\n",
+  "experiment": "S3 · DSPy + GEPA đề xuất ứng viên (max_metric_calls=60, metric là evaluator kèm phản hồi bằng chữ trên tác vụ dev)",
+  "gate_decision": "ACCEPT",
+  "gate_exit_code": 0,
+  "gate_reasons": [],
+  "guard": "PASS (1 tệp đổi: system_prompt.md)",
+  "lesson": "Always validate inputs to ensure they meet the contract requirements, such as rejecting empty inputs and enforcing positive sizes. Maintain the order of first occurrences and handle edge cases like negative offsets or invalid window sizes as specified in the issue documentation. Remember to preserve public function signatures and leave existing tests unchanged.",
+  "max_metric_calls": 60,
+  "model": "gpt-4o-mini qua gateway shopaikey (DSPy gọi thẳng; harness chạy qua proxy loopback đổi model id)",
+  "note": "Lock lần đầu vấp lock.json cũ của core copy theo git archive; đã dọn rồi khóa lại ứng viên GEPA, không chạy lại tối ưu.",
+  "stats": {
+    "b": 6,
+    "base_tokens_per_task": 450.725,
+    "c": 1,
+    "c_protected": 0,
+    "cand_tokens_per_task": 509.2,
+    "ci_pp": [
+      2.5,
+      22.5
+    ],
+    "critical": 0,
+    "delta_pp": 12.5,
+    "flips": [
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-09ac7d7dec"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-0cb759c88b"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-3877a78313"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": true,
+        "task_id": "val-chunk-89d0ae5397"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-aca6163b3d"
+      },
+      {
+        "direction": "c",
+        "family": "dedupe",
+        "protected": false,
+        "task_id": "val-dedupe-74750e9483"
+      },
+      {
+        "direction": "b",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-42f448b180"
+      }
+    ],
+    "n": 40,
+    "n00": 14,
+    "n11": 19,
+    "p_value": 0.125,
+    "token_increase_pct": 12.973542625769593
+  },
+  "used_metric_rollouts": "56/60 theo log GEPA (9 iterations, program tốt nhất score 0.75)"
+}
