@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Chốt trước khi thấy kết quả val để tránh thiên lệch "winner's curse". `min_net_gain = 4` (tương đương +10 pp trên 40 cặp) để mức tăng ròng vượt rõ nhiễu của một thay đổi nhỏ; `max_broken = 2` cho phép một lượng nhỏ hồi quy nhưng không cho phép tăng ròng che nhiều bài bị làm hỏng; `max_protected_broken = 0` và `max_critical = 0` vì bài protected và lỗi nghiêm trọng là điều kiện dừng cứng; `max_token_increase_pct = 20` để không "cải thiện" bằng cách nhồi thêm context; `require_significance = false` (vẫn luôn báo p và CI với `alpha = 0.10` để đối chiếu) vì quyết định chính dựa trên ngưỡng hiệu ứng đã khóa, không phải p-value; `smoke_required = 3` để bản đích phải chạy được smoke 3/3 trước khi đổi ACTIVE. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
