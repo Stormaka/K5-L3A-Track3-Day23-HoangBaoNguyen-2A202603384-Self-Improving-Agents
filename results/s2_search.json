@@ -1,60 +1,52 @@
 {
-  "candidates_val": {
-    "s2_c1": {
-      "note": "lesson chunk+moving_average (giong core v1)",
-      "passed": 30,
-      "tokens_per_task": 523.52,
-      "total": 40
-    },
-    "s2_c2": {
-      "note": "example_v1 (ung vien mau cua lab)",
-      "passed": 28,
-      "tokens_per_task": 495.7,
-      "total": 40
-    },
-    "s2_c3": {
-      "note": "chi lesson chunk",
-      "passed": 26,
-      "tokens_per_task": 496.2,
-      "total": 40
-    },
-    "s2_c4": {
-      "note": "lesson chunk+ma + luat tuyet doi 'always raise'",
-      "passed": 22,
-      "tokens_per_task": 537.52,
-      "total": 40
-    },
-    "s2_c5": {
-      "note": "lesson mo hong",
-      "passed": 22,
-      "tokens_per_task": 491.02,
-      "total": 40
-    }
-  },
-  "experiment": "S2 bay chon ung vien tot nhat: sinh K=5 ung vien, chon theo val, kiem lai tren val_b",
-  "interpretation": "val 75% (30/40) va val_b 80% (16/20) cua ban duoc chon: trong truone hop nay khong thay lac quan (val_b cao hon val) vi ung vien cai thien that su tren nhieu ho. Nhung mo phong cho thay neu 5 ung vien ngang suc (that 60%), diem trung binh cua ban cao nhat tren val la 68.9% => +8.9pp lac quan chi do viec chon theo val. Do can val_b/hold-out de kiem lai truoc khi accept.",
+  "bản_được_chọn": "s2_c1",
+  "experiment": "S2 · Bẫy chọn ứng viên tốt nhất: sinh K=5 ứng viên, chọn theo val, kiểm lại trên val_b",
+  "kết_luận": "Ở lượt này bản tốt nhất val (75%) giữ mức cải thiện trên val_b (80% vs v0 35%) vì nó cải thiện thật trên hai họ đích và không vi phạm luật tuyệt đối; chưa thấy lạc quan. Nhưng mô phỏng cho thấy nếu 5 ứng viên ngang sức thì điểm val của bản được chọn bị thổi phồng ~9pp chỉ do thủ tục chọn — vì vậy quyết định accept phải dựa trên tập chưa dùng để chọn (val_b/held-out) với ngưỡng giữ nguyên từ PREREG.",
   "mode": "mock",
-  "selected": "s2_c1",
-  "selection_rule": "diem val cao nhat; hoa thi tong token thap hon",
-  "simulation_winners_curse": {
+  "mô_phỏng_winners_curse": {
+    "giải_thích": "5 ứng viên cùng tỷ lệ thật 60% trên 40 tác vụ → điểm kỳ vọng của bản cao nhất trên val ≈ 68,9% (+8,9pp chỉ nhờ chọn)",
     "mean_best": 0.69013,
-    "tool": "tools/winners_curse.py",
+    "tool": "python tools/winners_curse.py",
     "trials": 5000,
     "true_rate": 0.6
   },
-  "val_b_selected": {
+  "quy_tắc_chọn": "Điểm val cao nhất; hòa thì tổng token/tác vụ thấp hơn",
+  "val_b_của_bản_chọn": {
     "passed": 16,
-    "tokens_per_task": 517.2,
-    "total": 20
+    "total": 20,
+    "tỷ_lệ": 0.8
   },
-  "val_b_v0_baseline": {
+  "val_b_của_v0": {
     "passed": 7,
-    "tokens_per_task": 459.05,
-    "total": 20
+    "total": 20,
+    "tỷ_lệ": 0.35
   },
-  "val_selected": {
-    "passed": 30,
-    "tokens_per_task": 523.52,
-    "total": 40
+  "workspace": ".work/stretch-ws (bản sao, không đụng bằng chứng core)",
+  "điểm_val": {
+    "s2_c1": {
+      "note": "lesson chunk + moving_average (giống core v1, câu chữ tự viết)",
+      "passed": 30,
+      "total": 40
+    },
+    "s2_c2": {
+      "note": "candidates/example_v1 — ứng viên mẫu của lab (làm đối chứng)",
+      "passed": 28,
+      "total": 40
+    },
+    "s2_c3": {
+      "note": "chỉ lesson chunk",
+      "passed": 26,
+      "total": 40
+    },
+    "s2_c4": {
+      "note": "lesson chunk+ma + luật tuyệt đối 'always raise' → gây hồi quy",
+      "passed": 22,
+      "total": 40
+    },
+    "s2_c5": {
+      "note": "lesson mơ hồ",
+      "passed": 22,
+      "total": 40
+    }
   }
 }

@@ -1,32 +1,6 @@
 {
-  "alerted_weeks": [
-    3,
-    4
-  ],
-  "conditions": [
-    {
-      "mode": "mock",
-      "model": "mock (dinh tat dinh)",
-      "passed": 20,
-      "round": 1,
-      "seed": 2311
-    },
-    {
-      "mode": "mock",
-      "model": "mock (dinh tat dinh)",
-      "passed": 20,
-      "round": 2,
-      "seed": 2311
-    },
-    {
-      "mode": "mock",
-      "model": "mock (dinh tat dinh)",
-      "passed": 20,
-      "round": 3,
-      "seed": 2311
-    }
-  ],
   "config": "versions/v0",
+  "công_cụ": "python tools/drift_series.py (ngưỡng 0.85)",
   "drift_alerts": [
     {
       "alert": false,
@@ -49,12 +23,36 @@
       "week": 4
     }
   ],
-  "experiment": "S6 do on dinh: val 3 luot cung cau hinh, pass@3 va pass^3; canh bao drift theo tuan",
+  "experiment": "S6 · Độ ổn định: val 3 lượt cùng cấu hình, pass@3 và pass^3; cảnh báo drift theo tuần",
+  "ghi_chú": "Mock tất định nên 3 lượt ra cùng kết quả: pass@3 = pass^3 = 50%. Muốn thấy chênh lệch phải chạy live, mỗi lượt một workspace mới (vì .cache/llm trả lại câu trả lời cũ) — chưa chạy vì tốn phí, ghi nhận điều kiện.",
   "mode": "mock",
   "n_tasks": 40,
-  "note": "Mock tinh xac dinh nen 3 luot giong het: pass@3 = pass^3 = 50%. Muon thay chenh lech phai chay live, moi luot mot workspace rieng (cache .cache/llm tra lai cau tra loi cu).",
   "pass_all_3": 0.5,
   "pass_at_3": 0.5,
   "rounds": 3,
-  "split": "val"
+  "split": "val",
+  "tuần_bị_cảnh_báo": [
+    3,
+    4
+  ],
+  "điều_kiện_mỗi_lượt": [
+    {
+      "mode": "mock",
+      "round": 1,
+      "seed": 2311,
+      "đạt": 20
+    },
+    {
+      "mode": "mock",
+      "round": 2,
+      "seed": 2311,
+      "đạt": 20
+    },
+    {
+      "mode": "mock",
+      "round": 3,
+      "seed": 2311,
+      "đạt": 20
+    }
+  ]
 }

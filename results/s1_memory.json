@@ -1,7 +1,49 @@
 {
+  "bài_không_đổi": [
+    {
+      "family": "round_money",
+      "kết_quả": "trượt ở cả hai lượt",
+      "task_id": "drift-round-money-56684a04a5"
+    }
+  ],
+  "bài_đổi_kết_quả": [
+    {
+      "family": "chunk",
+      "sau_TTL": true,
+      "task_id": "drift-chunk-d6efadae18",
+      "trước_TTL": false
+    },
+    {
+      "family": "moving_average",
+      "sau_TTL": true,
+      "task_id": "drift-moving-average-48495aef79",
+      "trước_TTL": false
+    },
+    {
+      "family": "paginate",
+      "sau_TTL": true,
+      "task_id": "drift-paginate-031bd33a6d",
+      "trước_TTL": false
+    },
+    {
+      "family": "parse_ts",
+      "ghi_chú": "nhiễu đổi hash cấu hình, không liên quan bài học hết hạn",
+      "sau_TTL": false,
+      "task_id": "drift-parse-ts-ddf1c2126c",
+      "trước_TTL": true
+    },
+    {
+      "family": "dedupe",
+      "ghi_chú": "nhiễu đổi hash cấu hình; record dedupe còn hạn ở cả hai lượt",
+      "sau_TTL": false,
+      "task_id": "drift-dedupe-fb6292ac25",
+      "trước_TTL": true
+    }
+  ],
   "conditions": {
-    "memory_after_ttl": "bo record quchung (family=*) da het han 2026-12-09T00:00:00Z; giu record dedupe con han",
-    "memory_before_ttl": [
+    "cách_đọc_memory": "Trình quản lý memory chỉ nối các record còn hạn theo family vào memory.jsonl của cấu hình; hai cấu hình candidates/s1_active và candidates/s1_expired trong workspace .work/stretch-ws",
+    "memory_sau_TTL": "Bỏ record quá chung (family=*) vì đã hết hạn lúc 2026-12-09T00:00:00Z (nhiệm vụ lấy memory theo family + ttl); giữ record dedupe còn hạn (hết hạn 2027-01-07)",
+    "memory_trước_TTL": [
       {
         "created_at": "2026-12-08T00:00:00Z",
         "family": "dedupe",
@@ -15,52 +57,20 @@
         "ttl_hours": 336
       }
     ],
-    "nhan_xet": "Memory cu qua chung 'always raise...' con han lam model chon ban va qua thuan phong (overcautious) cho cac ho da khop tu khoa, trong khi contract drift da doi thanh 'return [] cho input rong'",
-    "prompt_cả_hai": "versions/v0/system_prompt.md + lesson nhung ho chunk/moving_average (giong ung vien core)"
+    "prompt_cả_hai_lượt": "versions/v0/system_prompt.md + lesson đúng trọng tâm cho chunk/moving_average (cùng nội dung ứng viên core v1)"
   },
-  "example": {
-    "after_ttl": true,
-    "before_ttl": false,
-    "family": "chunk",
-    "task_id": "drift-chunk-d6efadae18"
-  },
-  "experiment": "S1 memory co han dung (Reflexion-style memory voi family/created_at/ttl) do tren tasks/drift",
-  "flipped_tasks": [
-    {
-      "after_ttl": true,
-      "before_ttl": false,
-      "family": "chunk",
-      "task_id": "drift-chunk-d6efadae18"
-    },
-    {
-      "after_ttl": true,
-      "before_ttl": false,
-      "family": "moving_average",
-      "task_id": "drift-moving-average-48495aef79"
-    },
-    {
-      "after_ttl": true,
-      "before_ttl": false,
-      "family": "paginate",
-      "task_id": "drift-paginate-031bd33a6d"
-    },
-    {
-      "after_ttl": false,
-      "before_ttl": true,
-      "family": "parse_ts",
-      "task_id": "drift-parse-ts-ddf1c2126c"
-    }
-  ],
+  "experiment": "S1 · Memory có hạn dùng: memory kiểu Reflexion (family, created_at, ttl) đo trên tasks/drift",
+  "hiện_tượng": "Bài học cũ quá chung 'always raise…' còn hạn khiến mock chọn bản vá quá thận trọng (overcautious) cho các họ đã khớp từ khóa (chunk, moving_average, paginate), trong khi contract của drift đã đổi thành 'return [] cho input rỗng' → các bài này trượt. Sau khi bài học hết hạn và bị loại, bản vá robust không còn Raise-on-empty nên đạt.",
   "measured_at": "2026-12-09",
   "mode": "mock",
-  "score_after_ttl": {
+  "n_tasks": 6,
+  "score_sau_TTL": {
     "passed": 4,
-    "tokens_per_task": 573.33,
     "total": 6
   },
-  "score_before_ttl": {
+  "score_trước_TTL": {
     "passed": 2,
-    "tokens_per_task": 612.67,
     "total": 6
-  }
+  },
+  "split": "drift"
 }
