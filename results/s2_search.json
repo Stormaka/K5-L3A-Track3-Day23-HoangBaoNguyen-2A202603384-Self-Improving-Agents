@@ -1,0 +1,60 @@
+{
+  "candidates_val": {
+    "s2_c1": {
+      "note": "lesson chunk+moving_average (giong core v1)",
+      "passed": 30,
+      "tokens_per_task": 523.52,
+      "total": 40
+    },
+    "s2_c2": {
+      "note": "example_v1 (ung vien mau cua lab)",
+      "passed": 28,
+      "tokens_per_task": 495.7,
+      "total": 40
+    },
+    "s2_c3": {
+      "note": "chi lesson chunk",
+      "passed": 26,
+      "tokens_per_task": 496.2,
+      "total": 40
+    },
+    "s2_c4": {
+      "note": "lesson chunk+ma + luat tuyet doi 'always raise'",
+      "passed": 22,
+      "tokens_per_task": 537.52,
+      "total": 40
+    },
+    "s2_c5": {
+      "note": "lesson mo hong",
+      "passed": 22,
+      "tokens_per_task": 491.02,
+      "total": 40
+    }
+  },
+  "experiment": "S2 bay chon ung vien tot nhat: sinh K=5 ung vien, chon theo val, kiem lai tren val_b",
+  "interpretation": "val 75% (30/40) va val_b 80% (16/20) cua ban duoc chon: trong truone hop nay khong thay lac quan (val_b cao hon val) vi ung vien cai thien that su tren nhieu ho. Nhung mo phong cho thay neu 5 ung vien ngang suc (that 60%), diem trung binh cua ban cao nhat tren val la 68.9% => +8.9pp lac quan chi do viec chon theo val. Do can val_b/hold-out de kiem lai truoc khi accept.",
+  "mode": "mock",
+  "selected": "s2_c1",
+  "selection_rule": "diem val cao nhat; hoa thi tong token thap hon",
+  "simulation_winners_curse": {
+    "mean_best": 0.69013,
+    "tool": "tools/winners_curse.py",
+    "trials": 5000,
+    "true_rate": 0.6
+  },
+  "val_b_selected": {
+    "passed": 16,
+    "tokens_per_task": 517.2,
+    "total": 20
+  },
+  "val_b_v0_baseline": {
+    "passed": 7,
+    "tokens_per_task": 459.05,
+    "total": 20
+  },
+  "val_selected": {
+    "passed": 30,
+    "tokens_per_task": 523.52,
+    "total": 40
+  }
+}

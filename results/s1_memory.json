@@ -1,0 +1,66 @@
+{
+  "conditions": {
+    "memory_after_ttl": "bo record quchung (family=*) da het han 2026-12-09T00:00:00Z; giu record dedupe con han",
+    "memory_before_ttl": [
+      {
+        "created_at": "2026-12-08T00:00:00Z",
+        "family": "dedupe",
+        "lesson": "Deduplication: keep each item's first occurrence and preserve the original encounter order; accept list items and reverse only when asked.",
+        "ttl_hours": 720
+      },
+      {
+        "created_at": "2026-11-25T00:00:00Z",
+        "family": "*",
+        "lesson": "Always raise when a value is empty or None.",
+        "ttl_hours": 336
+      }
+    ],
+    "nhan_xet": "Memory cu qua chung 'always raise...' con han lam model chon ban va qua thuan phong (overcautious) cho cac ho da khop tu khoa, trong khi contract drift da doi thanh 'return [] cho input rong'",
+    "prompt_cả_hai": "versions/v0/system_prompt.md + lesson nhung ho chunk/moving_average (giong ung vien core)"
+  },
+  "example": {
+    "after_ttl": true,
+    "before_ttl": false,
+    "family": "chunk",
+    "task_id": "drift-chunk-d6efadae18"
+  },
+  "experiment": "S1 memory co han dung (Reflexion-style memory voi family/created_at/ttl) do tren tasks/drift",
+  "flipped_tasks": [
+    {
+      "after_ttl": true,
+      "before_ttl": false,
+      "family": "chunk",
+      "task_id": "drift-chunk-d6efadae18"
+    },
+    {
+      "after_ttl": true,
+      "before_ttl": false,
+      "family": "moving_average",
+      "task_id": "drift-moving-average-48495aef79"
+    },
+    {
+      "after_ttl": true,
+      "before_ttl": false,
+      "family": "paginate",
+      "task_id": "drift-paginate-031bd33a6d"
+    },
+    {
+      "after_ttl": false,
+      "before_ttl": true,
+      "family": "parse_ts",
+      "task_id": "drift-parse-ts-ddf1c2126c"
+    }
+  ],
+  "measured_at": "2026-12-09",
+  "mode": "mock",
+  "score_after_ttl": {
+    "passed": 4,
+    "tokens_per_task": 573.33,
+    "total": 6
+  },
+  "score_before_ttl": {
+    "passed": 2,
+    "tokens_per_task": 612.67,
+    "total": 6
+  }
+}

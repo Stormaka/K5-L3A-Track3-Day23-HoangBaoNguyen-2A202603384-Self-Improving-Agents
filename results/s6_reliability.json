@@ -1,0 +1,60 @@
+{
+  "alerted_weeks": [
+    3,
+    4
+  ],
+  "conditions": [
+    {
+      "mode": "mock",
+      "model": "mock (dinh tat dinh)",
+      "passed": 20,
+      "round": 1,
+      "seed": 2311
+    },
+    {
+      "mode": "mock",
+      "model": "mock (dinh tat dinh)",
+      "passed": 20,
+      "round": 2,
+      "seed": 2311
+    },
+    {
+      "mode": "mock",
+      "model": "mock (dinh tat dinh)",
+      "passed": 20,
+      "round": 3,
+      "seed": 2311
+    }
+  ],
+  "config": "versions/v0",
+  "drift_alerts": [
+    {
+      "alert": false,
+      "rate": 0.94,
+      "week": 1
+    },
+    {
+      "alert": false,
+      "rate": 0.91,
+      "week": 2
+    },
+    {
+      "alert": true,
+      "rate": 0.84,
+      "week": 3
+    },
+    {
+      "alert": true,
+      "rate": 0.79,
+      "week": 4
+    }
+  ],
+  "experiment": "S6 do on dinh: val 3 luot cung cau hinh, pass@3 va pass^3; canh bao drift theo tuan",
+  "mode": "mock",
+  "n_tasks": 40,
+  "note": "Mock tinh xac dinh nen 3 luot giong het: pass@3 = pass^3 = 50%. Muon thay chenh lech phai chay live, moi luot mot workspace rieng (cache .cache/llm tra lai cau tra loi cu).",
+  "pass_all_3": 0.5,
+  "pass_at_3": 0.5,
+  "rounds": 3,
+  "split": "val"
+}
